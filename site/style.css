@@ -1,0 +1,94 @@
+*{box-sizing:border-box;min-width:0}
+/* each wall sets its own ground and ink in main.js; the page is one painted world, the same in both themes */
+:root{color-scheme:light;--ground:#b8230f;--ink:#fff3dc;scrollbar-width:none}
+html{background:#22120c;overscroll-behavior:none}
+body{margin:0;color:#fff3dc;font:400 clamp(17px,1.38vw,23px)/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+a,button,select,input{font:inherit;color:inherit;letter-spacing:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+a{text-underline-offset:.28em;text-decoration-thickness:2px}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:4px}
+section{position:relative;background:var(--ground);color:var(--ink);overflow:clip}
+canvas{display:block;width:100%}section .top,.coats,.coats canvas{position:absolute;inset:0 0 auto;pointer-events:none}section .top{transition:opacity .45s}
+/* a coat of paint: solid behind, bristles in front */
+.coats{width:100%;overflow:hidden;contain:strict}.coat,.coat div{position:absolute;top:0;left:0;height:100%}.body,.front{overflow:hidden}.coat div{will-change:transform}.front{--m:var(--comb) 0 0/102% 100% no-repeat;-webkit-mask:var(--m);mask:var(--m)}
+.wait :is(.words,.river,footer){visibility:hidden}h1:focus,h2:focus{outline:0}
+.words{position:relative;z-index:2;display:grid;justify-items:start;align-content:safe center;gap:clamp(12px,1.9vh,22px);padding:26px max(5.4vw,20px) 40px}
+h1,h2{margin:0;font:700 clamp(38px,10.4vw,62px)/1.08 "Anandu Wall",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;text-wrap:balance;padding-bottom:.1em}
+p{margin:0;max-width:44ch}.at{font-weight:700}.at,.role{text-wrap:balance}#home .at{font-size:1.3em}#home .role{font-size:1.2em}
+.do{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;max-width:none}.do a,.do button{min-height:46px;display:inline-flex;align-items:center;font-weight:700}
+.cmd{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.28em}
+/* a palm leaf, pointed at both ends and pierced for its cord */
+.btn{position:relative;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 1.7em;background:var(--leaf,#fbf1dc);color:#5c0f0b!important;font-weight:700;text-decoration:none;clip-path:polygon(0 50%,14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%);transition:background .16s}
+.btn::before{content:"";position:absolute;left:15px;top:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:#c4271a}.btn:hover{background:#f8c646}.btn:active{padding-top:.16em}.btn[aria-disabled=true]{opacity:.65}
+section :is(.btn,.do a,.do button):focus-visible{outline-offset:-6px}
+/* the skills are crates, each bound with gold. Press one and it moves over to the boat */
+.kits{width:100%;max-width:560px;display:grid;gap:9px}.kit{display:grid;width:calc(100% - 28px);margin-left:20px;text-align:left;line-height:1.35;padding:7px 16px;color:#fff3dc;background:var(--c);border:solid #f2a51f;border-width:0 9px;border-radius:4px;box-shadow:0 0 0 2px #1a1210,inset 2px 0 #1a1210,inset -2px 0 #1a1210;transition:translate .22s,box-shadow .16s}.kit b{font-size:1.1em}.kit:hover{box-shadow:0 0 0 2px #1a1210,inset 2px 0 #1a1210,inset -2px 0 #1a1210,inset 0 0 0 4px #ffffff30}
+.kit:nth-child(1){--c:#1d3638}.kit:nth-child(2){--c:#8c1710}.kit:nth-child(3){--c:#34491f}.kit:nth-child(4){--c:#5c2a0e}.kit:nth-child(5){--c:#2b1f1b}
+.kit[aria-pressed=true]{translate:-12px;box-shadow:0 0 0 2px #1a1210,0 0 0 5px #fbf1dc,0 0 0 6.5px #1a1210}.kit[aria-pressed=true] b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em}
+#brief{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;width:100%}#brief>p:first-child{font-size:1.28em;line-height:2;max-width:none}#brief span{white-space:nowrap}
+select,input{border:0;border-bottom:3px dotted;border-radius:0;background:transparent;font-weight:700;padding:0;height:1.75em;line-height:1.4;field-sizing:content;max-width:100%}select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:1.1em;background:linear-gradient(45deg,#0000 50%,currentColor 50%) right .4em center/.36em .36em no-repeat,linear-gradient(-45deg,#0000 50%,currentColor 50%) right .05em center/.36em .36em no-repeat}option{color:#1a1210;background:#fbf1dc}input{min-width:6.5em}#brief input{max-width:calc(100% - 1em)}input::placeholder{color:inherit;opacity:1;font-weight:400}@media(pointer:coarse){select,input{height:44px}}#brief [aria-invalid]{border-bottom-style:solid;background:#f8c646;color:#2b0d06}
+#sent:empty{display:none}.sent>p:first-child,.sent #send{display:none!important}.sent #sent{font-size:1.28em;font-weight:700}
+/* what the picture shows: a small plaque set into the garland under it, which opens on request */
+.plaque{position:absolute;z-index:3;left:var(--sign,50%);top:calc(var(--h) - var(--foot)/2);translate:-50% -50%;max-width:calc(100% - 20px);display:flex;gap:8px;font-size:max(15px,.86em);line-height:1.4;color:#fff3dc}
+.tale summary{display:flex;align-items:center;gap:.6em;min-height:44px;padding:0 14px;list-style:none;cursor:pointer;white-space:nowrap;background:#4a0c08;box-shadow:inset 0 0 0 2px #f2a51f,inset 0 0 0 4px #1a1210,0 0 0 2px #1a1210;border-radius:3px;transition:background .16s}.tale summary:hover{background:#7a160d}.tale summary::-webkit-details-marker{display:none}.tale summary span{overflow:hidden;text-overflow:ellipsis}
+.tale summary b{flex:none;font-size:1.12em;line-height:1.2}.tale i{font-style:normal}@media(max-width:699px){.tale:not([open]) i{display:none}.tale[open] summary{white-space:normal;line-height:1.25;padding-block:4px}}.tale summary::after{content:"i";flex:none;width:21px;height:21px;border:2px solid;border-radius:50%;font:700 13px/18px Georgia,serif;text-align:center}.tale[open] summary::after{content:"×";font:700 16px/16px sans-serif}
+.tale p{position:absolute;left:50%;bottom:calc(100% + 12px);translate:-50%;width:min(420px,88vw);padding:13px 18px;background:#fbf1dc;color:#3a1206;border-radius:3px;box-shadow:0 0 0 2px #1a1210,0 8px 22px #0006}
+.tiny .plaque{visibility:hidden}
+/* The wall can be painted again: the pointer turns into a brush, the plaque has a brush button, and a tag says so once */
+.again{position:absolute;z-index:1;inset:0 0 auto;height:var(--h);width:100%;cursor:url(cursor.svg) 2 38,pointer}
+.brush{flex:none;width:46px;height:44px;display:grid;place-items:center;background:#f2a51f;color:#1a1210;box-shadow:inset 0 0 0 2px #1a1210,0 0 0 2px #1a1210;border-radius:3px;transition:background .16s}.brush:hover{background:#fbf1dc}.brush svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}.still .brush{display:none}
+.try{position:absolute;z-index:3;left:var(--sign,50%);top:calc(var(--h) - var(--foot) - 62px);translate:-50% 8px;width:max-content;max-width:88%;padding:.5em 1.1em;background:#fbf1dc;color:#5c0f0b;font-weight:700;line-height:1.25;border-radius:3px;box-shadow:0 0 0 2px #1a1210,0 8px 22px #0006;pointer-events:none;opacity:0;transition:opacity .5s .5s,translate .5s .5s}.try::after{content:"";position:absolute;left:50%;top:100%;width:14px;height:14px;translate:-50% -6px;rotate:45deg;background:inherit;box-shadow:2px 2px 0 #1a1210}.try.on{opacity:1;translate:-50%}
+#stage:empty{display:none}#stage{position:fixed;z-index:31;right:20px;top:74px;width:max-content;max-width:min(92vw,560px);padding:.4em 1em;background:#fbf1dc;color:#5c0f0b;font-weight:700;border-radius:3px;pointer-events:none;transition:opacity .4s}#stage.gone{opacity:0}
+/* lights off: the wall by one oil lamp, as it was meant to be seen */
+.dark{position:absolute;inset:0 0 calc(var(--over,0px)*-1);z-index:1;pointer-events:none;opacity:0;transition:opacity .5s;background:radial-gradient(circle at var(--x,70vw) var(--y,40vh),#ff9a2a1f 0,#1c080322 calc(var(--r,300px)*.42),#0c0402b8 calc(var(--r,300px)*.8),#0a0302f0 var(--r,300px))}
+/* words keep a dark backing, so the lamp can pass over them, even on gold */
+.off:not(.wide) .words{background:#0a0302c4}.wide .dark{background:linear-gradient(var(--turn,90deg),#0a0302c4 34%,#0a030200 47%),radial-gradient(circle at var(--x,70vw) var(--y,40vh),#ff9a2a1f 0,#1c080322 calc(var(--r,300px)*.42),#0c0402b8 calc(var(--r,300px)*.8),#0a0302f0 var(--r,300px))}
+.off .dark{opacity:1}.off section{--ink:#ffe2a6!important;color:#ffe2a6}
+main,footer{margin-left:var(--side)}
+/* wide: words beside the picture, now on one side, now on the other */
+.wide section[data-set]{height:calc(100svh - var(--dock))}.wide section canvas{position:absolute;inset:0 0 auto}
+/* beside the river, each scene hangs over the next */
+.join section[data-set]{overflow:visible}
+/* the scene above hangs over the top of the next, so words start below it */
+.join section+section .words{top:66px}
+.flip{--turn:270deg}
+/* while a panel is still a sketch on pale plaster, its words are dark */
+.wide .words{transition:color .25s}.wide:not(.off) .raw{color:#5c0f0b;--ink:#5c0f0b!important;--ground:#ecdcbb!important}.wide .raw .btn{--leaf:#fff8e8}
+.wide .words{position:absolute;left:max(3.6vw,20px);top:34px;bottom:calc(var(--low,96px) + var(--dock));overflow-y:auto;scrollbar-width:none;width:min(var(--room),660px);padding:0;gap:calc(clamp(9px,1.75vh,22px)*var(--s,1))}
+.wide h1,.wide h2{font-size:calc(clamp(36px,min(4.1vw,8.4vh),90px)*var(--s,1))}.wide .big :is(h1,h2){font-size:calc(clamp(42px,min(5vw,10vh),112px)*var(--s,1))}
+.wide .flip .words{left:auto;right:max(3.6vw,20px)}
+.wide #skills .words{gap:clamp(4px,.7vh,12px)}.wide .kits{gap:clamp(7px,1.1vh,12px);font-size:min(1em,1.98vh)}.wide #skills h2{font-size:clamp(30px,min(3.5vw,5.8vh),74px)}.wide .kit{padding-block:clamp(3px,.7vh,9px)}
+@media(max-width:1180px){.wide .words{font-size:17px}}@media(max-width:1100px){.wide .kits{gap:6px;font-size:.88em}.wide .kit{padding:2px 10px;line-height:1.28}}
+/* shorter windows: tighter rows */
+@media(max-height:820px){.wide .words{font-size:17px;line-height:1.42;top:26px}.wide #brief{gap:14px}.wide #brief>p:first-child{line-height:1.75}}
+/* every scene fills the screen, and the page settles on one at a time */
+.snap{scroll-snap-type:y mandatory}.snap section{min-height:100lvh;scroll-snap-align:start;scroll-snap-stop:always}.snap.wide section[data-set]{height:100lvh}.snap footer{scroll-snap-align:end}
+.touch :is(.dark,.lamp){display:none!important}@media(max-width:699px){#stage{font-size:14px;padding:.3em .7em}}.touch #stage{inset:calc(64px + env(safe-area-inset-top)) auto auto 50%;translate:-50%;width:max-content;max-width:92vw}.touch.wide #stage{inset:74px 20px auto auto;translate:none}
+:root:not(.wide) .words{padding:18px max(5.4vw,20px) var(--berth);gap:clamp(9px,1.5svh,18px)}:root:not(.wide) :is(h1,h2){font-size:clamp(34px,9.6vw,62px)}
+@media(max-width:699px){:root:not(.wide) .kit{padding-block:3px;line-height:1.25}:root:not(.wide) .kits{gap:8px}#brief{gap:12px}#brief>p:first-child{font-size:1.18em;line-height:1.9}}
+@media(max-width:699px) and (max-height:700px){:root:not(.wide) :is(h1,h2){font-size:29px;padding:0}:root:not(.wide) .words{font-size:16px;line-height:1.38;padding-top:10px;gap:7px}:root:not(.wide) .kits{gap:7px}:root:not(.wide) .kit{padding:1px 10px;font-size:14.5px;line-height:1.22}#brief{gap:6px}#brief>p:first-child{line-height:1.75}:root{--short:1}}
+@media(min-width:700px){:root:not(.wide) .words{font-size:21px;padding:30px max(8vw,40px) 112px}:root:not(.wide) .plaque{font-size:18px}:root:not(.wide) :is(h1,h2){font-size:64px}}
+@media(max-width:699px) and (max-height:600px){:root:not(.wide) :is(h1,h2){font-size:25px}:root:not(.wide) .words{gap:6px;padding-top:10px}:root:not(.wide) .kits{gap:4px}:root:not(.wide) .kit{line-height:1.16;font-size:14px;padding-block:1px}#brief>p:first-child{font-size:1.08em;line-height:1.75}}
+/* a phone on its side is too short for whole screens, so there the page just scrolls */
+@media(max-height:520px){.snap{scroll-snap-type:none}.snap section,.snap #theatre{min-height:0}}
+/* up and down, one scene at a time. A phone has its swipe, and no room to spare */
+.step{position:fixed;z-index:35;right:20px;bottom:calc(var(--dock) + 18px);display:flex;gap:10px}:root:not(.wide) .step{bottom:calc(var(--dock) + 46px)}.step button{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:#fff3dc;color:#2b0d06;box-shadow:0 0 0 2px #1a1210,0 0 0 4px #f2a51f,0 0 0 6px #1a1210;transition:background .16s}.step button:hover{background:#ffc45c}.step svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.step [aria-disabled=true]{background:#a8977c;cursor:default}.step button:focus-visible{outline-offset:8px}@media(max-width:699px),(max-height:520px){.step{display:none}}@media(min-width:700px){footer{padding-right:170px!important}}@media(min-width:900px){.snap #theatre .words>div:last-child{padding-right:max(0px,150px - 4.6vw)}}
+/* the interlude: a lit cloth between the walls */
+#theatre{background:#0b0503;color:#f6d9a0;--ink:#f6d9a0;--ground:#0b0503;min-height:100svh;display:flex;flex-direction:column}#theatre canvas{position:static;height:var(--stage);flex:none}
+#theatre .words{position:static;width:auto;flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:center;gap:16px clamp(28px,5vw,90px);padding:14px max(4.6vw,20px) calc(var(--dock) + 26px)}#theatre .words>div{display:grid;gap:12px;align-content:start;justify-items:start}#theatre .when{font-weight:700;color:#ffc45c;min-height:1.5em}
+@media(max-width:899px){.touch #theatre{min-height:100lvh}#theatre .words{grid-template-columns:minmax(0,1fr)}}
+/* the end of the wall */
+footer{position:relative;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:10px 40px;padding:26px max(3.6vw,20px) calc(26px + var(--dock));background:#17120f;color:#f6d9a0}footer a{display:flex;align-items:center;gap:14px;min-height:56px}footer .name{height:58px}@media(max-width:360px){footer a{flex-wrap:wrap}footer .name{height:44px}}footer p{max-width:none;font-size:max(15px,.9em)}footer>p:last-child{margin-left:auto}.privacy summary{min-height:44px;display:flex;align-items:center;cursor:pointer;text-decoration:underline;text-underline-offset:.28em}.privacy p{padding-bottom:10px;max-width:62ch!important}
+@media(max-width:700px){footer>p:last-child{margin:0}}
+@media(scripting:none){section canvas,.step,.again,#send,[data-copy],#stage,.dark{display:none!important}}
+
+/* an upright tablet or window that is not very tall: slimmer crates, so the skills still fit one screen */
+@media(min-width:700px) and (max-height:960px){:root:not(.wide) #skills .kit{padding-block:3px;line-height:1.27}:root:not(.wide) #skills .kits{gap:7px}}
+/* a smaller window has the bar across its top, so the words beside a picture start below it */
+@media(max-width:1199px),(max-height:559px){.wide .words{top:62px!important}.wide #skills h2{font-size:clamp(26px,5vh,44px)}}
+.note{font-size:.94em;text-wrap:balance;margin-bottom:.45em}.kit{overflow-wrap:break-word}#ways a{display:inline-block;padding:10px 6px;font-weight:700}#ways[hidden]{display:none}
+@media(max-width:699px){#skills .words{font-size:15.5px!important;line-height:1.35!important;gap:8px!important}#skills h2{font-size:30px!important;padding:0}#skills .kits{gap:7px!important}#skills .kit{margin-left:14px;width:calc(100% - 18px);padding-inline:10px;line-height:1.24!important}#skills .kit b{font-size:1.04em}}
+@media(max-width:699px) and (max-height:760px){.note{display:none}#skills .words{font-size:14.5px!important}#skills h2{font-size:26px!important}#skills .kits{gap:5px!important}}
+@media(max-width:699px) and (max-height:600px){#start .lead{display:none}#skills .words{font-size:13.5px!important;padding-top:6px}#skills .kit{padding-block:0!important}}
+@media(min-width:700px) and (max-width:1000px){:root:not(.wide) #skills .words{font-size:18.5px;padding-top:20px;gap:12px}:root:not(.wide) #skills h2{font-size:52px}:root:not(.wide) #skills .kit{padding-block:4px;line-height:1.28}}
+@media(min-width:700px) and (max-width:1000px) and (max-height:960px){:root:not(.wide) #skills .words{font-size:17px;padding-top:14px;gap:9px}:root:not(.wide) #skills h2{font-size:42px}:root:not(.wide) #skills .kits{gap:6px}}

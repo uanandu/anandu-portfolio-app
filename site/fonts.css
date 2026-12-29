@@ -1,0 +1,6 @@
+/* Both typefaces were drawn for this site and belong to it. Text for reading uses the visitor's own system typeface, so nothing is fetched for it */
+/* the titles: one oval nib, swelling where a stroke begins and ends, with a small curl like the vines on the wall */
+@font-face{font-family:"Anandu Wall";font-weight:700;font-display:swap;src:url(fonts/anandu-wall.woff2)}
+/* the tags inside the pictures: his own hand, written with the same brush as the logo */
+@font-face{font-family:"Anandu Hand";font-weight:700;font-display:swap;src:url(fonts/anandu-hand.woff2)}
+[lang=ml]{font-family:"Noto Sans Malayalam","Malayalam Sangam MN","Nirmala UI",sans-serif}

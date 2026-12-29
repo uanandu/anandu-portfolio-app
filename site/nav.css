@@ -1,0 +1,49 @@
+/* The river: down the left side on a wide screen, along the bottom on a smaller one. nav.js paints it; these are its words. */
+:root{--side:0px;--berth:26px;--dock:calc(62px + env(safe-area-inset-bottom));--light:#fff3dc;--flame:#ffc45c;--night:#0b0503}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* for the keyboard: the first Tab offers a way past the menu */
+.skip{position:fixed;z-index:60;left:12px;top:-80px;padding:12px 20px;background:#fff3dc;color:#5c0f0b;font-weight:700;border-radius:3px;box-shadow:0 0 0 2px #1a1210}.skip:focus{top:12px}
+.river{position:fixed;z-index:40;inset:auto 0 0;height:var(--dock);color:var(--light);font-size:17px;line-height:1}
+.river>canvas{position:absolute;left:0;pointer-events:none}
+.river :is(a,button){display:flex;align-items:center;text-decoration:none;white-space:nowrap;color:inherit}
+.stops{position:relative;display:flex;justify-content:space-around;height:62px;padding:14px 6px 0;max-width:900px;margin:auto}.stops a{min-width:44px;height:48px;justify-content:center;padding:0 3px}
+.stops a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}.stops [aria-current]{color:var(--flame);font-weight:700}
+/* on small screens his name, the pause and the language hang in the top corners */
+.me,.tools{position:fixed;z-index:41;top:calc(10px + env(safe-area-inset-top));background:#17120fd9;border-radius:22px;height:44px}
+.me{left:12px;padding:0 14px 3px 10px}.tools{right:12px;display:flex;padding:0 6px}.tools button{height:44px;min-width:44px;justify-content:center;padding:0 10px}
+.tools svg{flex:none;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.pause .go,.still .pause .ii{display:none}.still .pause .go{display:block}.off .lamp svg{opacity:.6}.tools button:hover{color:var(--flame)}.wordy{display:none}
+/* the kacheri's island. At rest a note; while it plays, four strings tremble */
+.island{gap:10px}.island .raga{display:none}.strings{display:none;align-items:center;gap:3px;height:20px}.strings i{width:3px;height:100%;border-radius:2px;background:var(--flame);transform:scaleY(.25);animation:string 1.5s ease-in-out infinite alternate}.strings i:nth-child(2){animation-duration:1.1s}.strings i:nth-child(3){animation-duration:1.8s}.strings i:nth-child(4){animation-duration:1.3s}@keyframes string{40%{transform:scaleY(.8)}to{transform:scaleY(.35)}}
+.island[data-state=on] .strings,.island[data-state=tuning] .strings{display:flex}.island[data-state=on] svg,.island[data-state=tuning] svg{display:none}.island[data-state=tuning] i{animation-duration:.3s}
+@media(min-width:700px){.wordy{display:inline}.brief{display:none}.island .raga{display:inline}}
+@media(max-width:899px){.lamp{display:none!important}}
+@media(max-width:480px){.river{font-size:15px}.stops{padding-inline:2px}}
+@media(max-width:350px){.river{font-size:13px}.me .name{height:27px}}
+@media(max-width:319px){.river{font-size:10.8px}.stops{padding-inline:0}.stops a{padding:0 1px;min-width:0}.me .name{height:23px}.me{left:6px;padding:0 8px 2px 6px}.tools{right:6px;padding:0}.tools button{min-width:38px;padding:0 6px}}
+/* wide screens: a slim river, with the words at their landing places and the boat above the one you are at */
+@media(min-width:1200px) and (min-height:560px){
+:root{--side:100px;--dock:0px;--berth:0px}
+.river{inset:0 auto 0 0;width:var(--side);height:auto;display:flex;flex-direction:column;font-size:14px}
+.river>canvas{top:0}.me,.tools{position:relative;inset:auto;background:none;border-radius:0}
+.me{height:auto;margin:16px 0 0;padding:0 8px 0 0;justify-content:center}
+.me .name{width:52px;height:52px}
+.stops{flex:1;flex-direction:column;justify-content:center;gap:clamp(8px,3.4vh,40px);height:auto;padding:26px 8px 0 0;margin:0;max-width:none;width:100%}.stops a{min-height:44px;height:44px;justify-content:center;padding:0;font-size:12.8px;font-weight:600}.stops [aria-current]{font-weight:600}
+.tools{height:auto;flex-wrap:wrap;justify-content:center;gap:0;padding:0 8px 14px 0;width:100%}.tools button{padding:0;min-width:40px}#lang{order:-1;flex:1 0 100%;font-weight:600}
+.island{position:fixed;top:16px;right:20px;padding:0 18px!important;font-size:17px;background:#17120fe6;border-radius:22px;box-shadow:inset 0 0 0 1px #f2a51f66}
+}
+/* birds that pass over the page */
+.birds{position:fixed;z-index:30;left:0;top:0;width:170px;height:120px;pointer-events:none}.birds[hidden]{display:none}
+/* the pause button and the system setting both stop everything that moves */
+.still *,.still *::before,.still *::after{animation:none!important;transition:none!important}
+/* zoomed far in, or a very short window: the bars stop floating and scroll away with the page */
+@media(max-height:340px){:root{--dock:0px;--berth:0px}.river{position:absolute;inset:0 0 auto;height:62px}.river>canvas{display:none}.stops{background:#17393e}.me,.tools{position:absolute;top:70px}main{padding-top:124px}}
+@media(scripting:none){#lang,.island,.pause,.lamp,.river>canvas{display:none!important}.river{background:#17393e}}
+/* going from one page to the other is a soft change of light */
+@view-transition{navigation:auto}
+/* his name, drawn: it opens in Malayalam with അ, a maple leaf growing from it and a fleur-de-lis in its ring, and goes on in English */
+.name{display:block;flex:none;height:34px;width:auto}
+/* on paper: dark words on white, one after the other, without the pictures */
+@media print{@page{margin:16mm}footer{display:none!important}*,*::before,*::after{animation:none!important;transition:none!important;box-shadow:none!important;text-shadow:none!important}html,body,main,section,footer,.cloth,.label,.words,article{background:none!important;color:#1a1210!important;--ink:#1a1210!important}
+.river,.skip,canvas,.coats,.stage,.rail,.plaque,.about,.try,.again,.dark,.step,.birds,#stage,#sent,#ways,#brief>p:first-child,#send,.cmd,figure,.privacy{display:none!important}
+html,body,main{margin:0!important;padding:0!important;height:auto!important;min-height:0!important;display:block!important;scroll-snap-type:none!important}section,article{position:static!important;display:block!important;height:auto!important;min-height:0!important;padding:0 0 7mm!important;opacity:1!important;translate:none!important;break-inside:avoid;overflow:visible!important}section .words,#theatre .words{position:static!important;display:block!important;width:auto!important;padding:0!important;overflow:visible!important;font-size:11pt!important}
+h1,h2{font-size:17pt!important;color:#5c0f0b!important;margin:0 0 1.5mm}p{max-width:none!important;margin:0 0 1.5mm}.kits{display:block!important}.kit{display:block!important;width:auto!important;margin:0 0 1.5mm!important;padding:0!important;border:0!important;background:none!important;color:inherit!important;translate:none!important;font-size:11pt!important}.kit b::after{content:": "}.btn{clip-path:none!important;background:none!important;padding:0!important;min-height:0!important}.btn::before{display:none}a{color:#5c0f0b!important}a[href^=http]::after{content:" (" attr(href) ")";font-weight:400}#theatre .when{display:none}}

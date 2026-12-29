@@ -1,0 +1,27 @@
+Anandu on the wall / The story so far
+
+Pictures, animation, sound and page code
+  Drawn and played by the code in these files. No photograph, scan, clip art, icon pack,
+  sound sample or image generator output is used. No JavaScript library is used.
+  Photographs of Kerala murals and shadow puppets were looked at for style only; none is copied or included.
+  An illustration of Montréal was looked at for its choice of landmarks; the city here is a new drawing with its own rooftop sign.
+
+The logo
+  His name, drawn for this site. It opens with the Malayalam letter അ and goes on in English, as if written with one flat brush.
+  It is painted the way a Kerala mural is: flat golden ochre, shading built from fine lines at the edges, then a black outline.
+  A maple leaf stands where the arches of the അ meet, red petals make a fleur-de-lis on the d, and the last stroke is a vine with a lotus bud.
+  The leaf is a natural five-lobed one, on purpose not the eleven-point leaf of the Canadian flag, which is a protected mark.
+
+The music
+  A small kacheri in raga Mohanam, composed for this site and made by the code in raga.js. No recording is used.
+
+The typefaces
+  Both were drawn for this site and belong to him: Anandu Wall for the titles, and Anandu Hand for the tags inside the pictures.
+  Text for reading, and words in Malayalam, use the typefaces already on the visitor's own device. None is included here.
+
+Names
+  Deloitte, Concordia University, Shopify, Docker, Kubernetes and the other names belong to their owners.
+  They appear as plain words to describe work and skills. No logo is used.
+
+Traditions
+  Kerala mural painting and Tholpavakoothu are living community traditions. This site borrows their manner with thanks and claims no part of them.

@@ -1,0 +1,23 @@
+/* The gallery: a red temple wall with framed murals on it. */
+*{box-sizing:border-box;min-width:0}
+:root{color-scheme:light;scrollbar-width:none}
+html{background:#22120c}
+body{margin:0;color:#fff3dc;font:400 clamp(17px,1.2vw,20px)/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+a,button{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer}a{text-underline-offset:.28em;text-decoration-thickness:2px}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:4px}h1:focus,h2:focus{outline:0}
+.wait :is(main,.river,footer){visibility:hidden}
+main,footer{margin-left:var(--side)}main{background:#a31a0a;padding-bottom:clamp(50px,8vh,100px);min-height:100svh}
+#fringe{display:block;width:100%;height:104px}
+h1,h2,p{margin:0}h1,h2{font:700 clamp(42px,5.2vw,80px)/1.08 "Anandu Wall",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;text-wrap:balance}h2{font-size:clamp(31px,2.8vw,45px)}
+.intro{padding:clamp(20px,4vh,46px) max(4.6vw,20px) clamp(26px,5vh,54px);display:grid;gap:14px}.intro p{font-size:1.16em;max-width:46ch}
+#frames{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(44px,6vw,84px) clamp(30px,4.6vw,76px);padding:0 max(4.6vw,20px);max-width:1500px}
+/* carved wood, a line of gold, a line of red, and a row of pearls between them */
+figure{position:relative;margin:0;background:#ecdcbb;box-shadow:0 0 0 4px #1a1210,0 0 0 8px #f2a51f,0 0 0 18px #5c0f0b,0 0 0 21px #f2a51f,0 0 0 25px #1a1210,0 20px 34px 20px #0005;margin:25px;overflow:clip;overflow-clip-margin:30px}
+figure canvas{display:block;width:100%}figure .top,.coats,.coats canvas{position:absolute;inset:0 0 auto;pointer-events:none}figure .top{transition:opacity .45s}.coats{width:100%;overflow:hidden;contain:strict}.coat,.coat div{position:absolute;top:0;left:0;height:100%}.body,.front{overflow:hidden}.coat div{will-change:transform}.front{--m:var(--comb) 0 0/102% 100% no-repeat;-webkit-mask:var(--m);mask:var(--m)}
+article{display:grid;grid-template-rows:auto 1fr;gap:12px;scroll-margin:20px}.label{display:grid;gap:10px;align-content:start;justify-items:start;padding:14px 25px 0}.label p{max-width:48ch}.at{font-weight:700;color:#ffd58a}
+.do{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;padding-top:4px}.btn{position:relative;white-space:nowrap;display:inline-flex;align-items:center;min-height:48px;padding:0 1.7em;background:#fbf1dc;color:#5c0f0b;font-weight:700;text-decoration:none;clip-path:polygon(0 50%,14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%);transition:background .16s}.btn:hover{background:#f8c646}.btn:focus-visible{outline-offset:-6px;color:#5c0f0b}
+.cmd{min-height:46px;font-weight:700;text-align:left;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.28em;overflow-wrap:anywhere}
+.about summary{min-height:44px;display:flex;align-items:center;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:.3em}.about p{padding-bottom:8px}
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:10px 40px;padding:26px max(4.6vw,20px) calc(26px + var(--dock) + var(--berth));background:#17120f;color:#f6d9a0}footer a{display:flex;align-items:center;min-height:48px}
+@media(max-width:699px){.intro{padding-top:14px}figure{margin:25px 5px 25px}.label{padding:4px 0 0}#frames{gap:56px}}
+@media(scripting:none){#fringe{display:none}main{padding-top:80px}}

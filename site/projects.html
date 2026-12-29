@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" data-title="projects.page"><head><meta charset="utf-8">
+<title>Projects | Ananda Narayanan Udayakumar, DevOps Specialist</title>
+<meta name="claude:search" content="A gallery of projects by Ananda Narayanan Udayakumar, a DevOps specialist with full-stack roots in Montréal, in English and Canadian French. Each project hangs as a small framed Kerala mural that paints itself on a red temple wall, with a short description, a link to the code and an install command. One frame holds only a sketch, for the next project.">
+<meta name="description" content="Projects by Ananda Narayanan Udayakumar, DevOps Specialist in Montréal.">
+<meta property="og:title" content="Projects | Ananda Narayanan Udayakumar, DevOps Specialist">
+<meta property="og:image" content="share.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17393e">
+<link rel="preload" href="fonts/anandu-wall.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="gallery.css">
+<link rel="modulepreload" href="gallery.js">
+<link rel="modulepreload" href="projects.js">
+<link rel="modulepreload" href="wall.js">
+<link rel="modulepreload" href="brush.js">
+<link rel="modulepreload" href="scenes.js">
+<link rel="modulepreload" href="figure.js">
+<link rel="modulepreload" href="props.js">
+<link rel="modulepreload" href="montreal.js">
+<link rel="modulepreload" href="i18n.js">
+<link rel="modulepreload" href="locales/en.js">
+<link rel="modulepreload" href="locales/fr.js">
+<link rel="modulepreload" href="art.js">
+<link rel="modulepreload" href="borders.js">
+<link rel="modulepreload" href="sheet.js">
+<link rel="modulepreload" href="easel.js">
+<link rel="modulepreload" href="motion.js">
+<link rel="modulepreload" href="copy.js">
+<link rel="modulepreload" href="words.js">
+<link rel="modulepreload" href="nav.js">
+<link rel="modulepreload" href="boat.js">
+<link rel="modulepreload" href="island.js">
+<script>/* French visitors never see a flash of English: words.js clears this, or a timer does */
+if(/^#fr\b/.test(location.hash)||!/^#en\b/.test(location.hash)&&(()=>{let s;try{s=localStorage.getItem('anandu-lang')}catch{}return s?s==='fr':/^fr\b/i.test(navigator.language)})()){document.documentElement.classList.add('wait');setTimeout(()=>document.documentElement.classList.remove('wait'),3000)}</script>
+</head><body>
+<a class="skip" href="#top" data-t="bar.skip">Skip to content</a>
+<nav class="river" data-t-label="bar.label" aria-label="Main"><canvas aria-hidden="true"></canvas><a class="me" href="index.html#home" data-go="home"><picture><source media="(min-width:1200px) and (min-height:560px)" srcset="logo.svg"><img class="name" src="name.webp" alt="" width="712" height="179"></picture><span class="sr">Anandu</span></a>
+<div class="stops"><a href="index.html#ship" data-go="ship" data-t="bar.work">Work</a><a href="index.html#theatre" data-go="theatre" data-t="bar.story">Story</a><a href="#top" aria-current="page" data-t="bar.projects">Projects</a><a href="index.html#skills" data-go="skills" data-t="bar.skills">Skills</a><a href="index.html#start" data-go="start" data-t="bar.hello">Contact</a></div>
+<div class="tools"><button class="island" data-state="off" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5.500l10-2v12.500"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/></svg><span class="strings" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="raga">Kacheri</span></button><button class="pause" data-on="still" data-off="move"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ii" d="M8 5v14M16 5v14"/><path class="go" d="M8 5v14l11-7z"/></svg><span class="sr">Pause the pictures</span></button><button id="lang" lang="fr">Français</button></div></nav>
+<main id="top"><canvas id="fringe" aria-hidden="true"></canvas>
+<div class="intro"><h1 tabindex="-1" data-t="projects.name">Projects</h1><p data-t="projects.intro">Open source, with the code one click away.</p></div>
+<div id="frames"></div>
+<noscript><p style="padding:0 24px"><a href="https://github.com/uanandu/shadow-mode-proxy">Shadow Mode</a> · <a href="https://github.com/uanandu/backlog-match">Backlog Match</a></p></noscript>
+</main>
+<footer><a href="https://github.com/uanandu">GitHub</a><a href="https://www.linkedin.com/in/uanandu/">LinkedIn</a><p>© 2026 Ananda Narayanan Udayakumar</p></footer>
+<p id="say" class="sr" role="status"></p>
+<script type="module" src="gallery.js"></script>
+</body></html>

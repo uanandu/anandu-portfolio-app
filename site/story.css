@@ -1,0 +1,43 @@
+/* The playhouse at night: black cloth below, a lit cloth above. The words sit on the black, where the audience would. */
+*{box-sizing:border-box;min-width:0}
+:root{color-scheme:dark;--rail:78px;--cloth:min(57svh,46vw + 150px);--edge:44px;--stage:calc(var(--cloth) + var(--edge));scrollbar-width:none}
+html{background:var(--night)}
+body{margin:0;color:var(--light);font:400 clamp(17px,1.25vw,20px)/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;background:var(--night) repeating-linear-gradient(90deg,#0000 0 46px,#2a130a38 64px,#0000 88px 132px);overflow-x:clip;padding-left:var(--side);touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+a,button{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--flame);outline-offset:3px;border-radius:4px}
+h2,h2.big{margin:0;font:700 clamp(33px,3.7vw,60px)/1.08 "Anandu Wall",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;text-wrap:balance}h2.big{font-size:clamp(38px,min(4.3vw,7.4svh),74px)}
+p{margin:0;max-width:56ch}.wait :is(main,.river,.rail){visibility:hidden}
+
+.btn{padding:0 1.25em;min-height:44px;display:inline-flex;align-items:center;background:var(--light);color:#3a1206;font-weight:700;text-decoration:none;border-radius:3px;transition:background .16s}.btn:hover{background:var(--flame)}.btn.line{background:none;color:var(--light);box-shadow:inset 0 0 0 2px}.btn.line:hover{background:var(--light);color:#3a1206}
+
+.stage{position:sticky;top:0;z-index:3;height:var(--stage);margin-top:0;background:var(--night)}canvas{display:block;width:100%;height:100%}.cloth{position:absolute;visibility:hidden;height:var(--cloth)}
+/* one scene at a time: story.js hides the others */
+main{display:grid;min-height:calc(100svh - var(--stage));padding-bottom:calc(var(--rail) + var(--dock) + var(--berth) + 6px)}
+section{padding:10px max(5.4vw,20px) 14px;display:grid;align-content:center;gap:10px clamp(28px,5vw,90px);grid-template-columns:minmax(0,1fr);animation:come .7s both .15s}section[hidden]{display:none}@keyframes come{from{opacity:0;translate:0 12px}}
+.when{font-weight:700;color:var(--flame)}.when span::after{content:"";display:inline-block;width:6px;height:6px;margin:0 .7em .18em;border-radius:50%;background:currentColor}
+.ml{font-weight:700;font-size:1.25em;color:var(--flame)}.do{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}.thanks{font-size:max(15px,.86em);opacity:.9;max-width:64ch}
+@media(min-width:900px){section{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}section>div{display:grid;gap:8px}section>.say{padding-top:1.75em}}
+
+/* the vilakkumadam, the lamp beam: one lamp a night. The oil burns along the beam while a scene plays, then lights the next lamp */
+.rail{position:fixed;z-index:5;inset:auto 0 calc(var(--dock) + var(--berth)) var(--side);height:var(--rail);padding:0 max(5.4vw,14px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(20px,4vw,70px);background:var(--night)}
+.rail ol{list-style:none;margin:0 0 0 -34px;padding:0;height:66px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:relative}
+.rail ol::before,.rail ol::after{content:"";position:absolute;left:7.14%;right:7.14%;bottom:27px;height:5px;background:#5b2a0e;border-radius:3px}.rail ol::after{background:var(--flame);transform:scaleX(var(--k,0));transform-origin:0 50%}
+.rail a{position:relative;z-index:1;height:100%;display:grid;place-items:end center;padding-bottom:3px;font-size:15px;line-height:1.2;text-decoration:none;opacity:.86}.rail a:hover{opacity:1;text-decoration:underline;text-underline-offset:.25em}.rail [aria-current]{opacity:1;font-weight:700;color:var(--flame)}.rail b{font-weight:inherit}
+.rail i{position:absolute;bottom:23px;left:50%;translate:-50%;width:26px;height:13px;background:#a55a1f;border:2px solid #2a1006;border-radius:2px 2px 14px 14px}
+.rail i::after{content:"";position:absolute;left:50%;bottom:9px;width:9px;height:17px;translate:-50%;background:radial-gradient(circle at 50% 78%,#fff3cf 0 22%,var(--flame) 60%);border-radius:50% 50% 50% 50%/78% 78% 22% 22%;box-shadow:0 0 14px 4px #ffb84a59;transform:scale(0);transform-origin:50% 100%;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.rail .lit i::after{transform:none}.rail [aria-current] i::after{transform:scale(1.35);animation:burn 1.7s ease-in-out infinite alternate}
+@keyframes burn{0%{rotate:-3deg}40%{rotate:2deg}70%{rotate:-1deg}100%{rotate:4deg}}
+.fits body{touch-action:none}
+.play{display:flex;align-items:center;gap:10px}.play button{display:flex;align-items:center;justify-content:center;gap:.5em;min-width:44px;height:44px;border-radius:22px;transition:background .16s}
+.play svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.play :is(.back,.fwd){background:var(--light);color:#2b0d06}.play :is(.back,.fwd):hover{background:var(--flame)}.back svg{rotate:180deg}
+.play .pause{min-width:7.2em;box-shadow:inset 0 0 0 2px;font-weight:700}.play .pause:hover{background:#3a1d0d}
+/* narrow screens: lamps above, buttons below, dates left to the scene itself */
+@media(max-width:899px){:root{--cloth:min(41svh,62vw);--edge:34px;--rail:118px}body{font-size:22px}h2,h2.big{font-size:54px}section{align-content:center}.rail{grid-template-columns:minmax(0,1fr);align-content:center;gap:4px}.rail ol{margin:0;height:58px}.play{justify-content:center;gap:16px}.play button{height:48px;min-width:48px;border-radius:24px}}
+@media(max-width:699px){:root{--cloth:min(35svh,82vw);--rail:64px}body{font-size:17px;line-height:1.5}h2.big{font-size:38px}h2{font-size:34px}section{align-content:start;padding-top:14px}.rail ol{height:48px}.rail ol::before,.rail ol::after{bottom:12px}.rail i{bottom:8px}.rail a>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.rail{grid-template-columns:minmax(0,1fr) auto;gap:12px}.play :is(.back,.fwd){display:none}.play .pause{min-width:48px}.play .pause span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(max-width:699px) and (max-height:700px){:root{--cloth:26svh;--edge:20px;--rail:58px}body{font-size:16px;line-height:1.42}h2,h2.big{font-size:28px}section{padding:4px 18px 6px;gap:6px}.do{margin-top:4px}.rail ol{height:42px}.play button{height:44px}}
+@media(max-width:699px) and (max-height:600px){:root{--cloth:16svh;--edge:16px}h2,h2.big{font-size:25px}.when,.ml{font-size:15px;line-height:1.2}.thanks{font-size:14px;line-height:1.35}}
+/* a phone on its side: the cloth on the left, the words on the right */
+@media(max-height:520px) and (orientation:landscape){:root{--rail:60px;--edge:18px;--cloth:calc(100svh - var(--rail) - var(--edge) - var(--dock) - var(--berth));--tight:1}body{font-size:15.5px;line-height:1.35}h2,h2.big{font-size:26px}.thanks{font-size:14px}.stage{position:fixed;left:0;width:50%;margin:0}main{margin:0 0 0 50%;min-height:calc(100svh)}section{grid-template-columns:minmax(0,1fr);align-content:center;gap:6px;padding:4px 20px}section>.say{padding:0}.rail{grid-template-columns:minmax(0,1fr) auto;gap:20px}.rail ol{height:48px}.rail ol::before,.rail ol::after{bottom:12px}.rail i{bottom:8px}.rail a>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.play button{height:44px}.when{padding-right:112px;font-size:15px;line-height:1.25}}
+@media(min-width:900px) and (min-height:521px) and (max-height:820px){body{font-size:17px;line-height:1.45}:root{--cloth:48svh;--edge:28px}h2{font-size:clamp(30px,3vw,43px)}h2.big{font-size:clamp(33px,3.5vw,50px)}}
+@media(scripting:none){.stage,.rail{display:none}main{display:block;margin-top:0}section{padding-block:20px}}
+.ml,h2,.say{overflow-wrap:anywhere}
