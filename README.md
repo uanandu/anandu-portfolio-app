@@ -2,6 +2,8 @@
 
 Your portfolio: plain HTML, CSS and JavaScript. No framework, no libraries, nothing to install.
 
+Added to vercel
+
 ## Open it on your computer
 
 It needs a small local server, because browsers block JavaScript modules in files opened by double-click.
