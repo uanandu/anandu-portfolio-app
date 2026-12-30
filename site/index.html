@@ -43,7 +43,7 @@
 <link rel="modulepreload" href="island.js">
 <script>/* landscape screens set the words beside the picture, upright ones below it. With a mouse, the scenes run into one another down one long wall.
    On phones and tablets each scene fills the screen, and a swipe settles on the next. The river takes the left side of a wide screen. */
-const shape=()=>{const c=document.documentElement.classList,side=innerWidth>=1200&&innerHeight>=560,w=innerWidth-(side?100:0),touch=matchMedia('(hover:none) and (pointer:coarse)').matches,wide=w>innerHeight*1.05&&w>780&&innerHeight>=560;c.toggle('touch',touch);c.toggle('wide',wide);c.toggle('join',wide&&side&&!touch);c.toggle('snap',touch||innerHeight>=560)};shape();
+const shape=()=>{const c=document.documentElement.classList,side=innerWidth>=1200&&innerHeight>=560,w=innerWidth-(side?100:0),touch=matchMedia('(hover:none) and (pointer:coarse)').matches,wide=w>innerHeight*1.05&&w>780&&innerHeight>=560;c.toggle('touch',touch);c.toggle('wide',wide);c.toggle('join',wide&&side&&!touch);c.toggle('snap',touch)};shape();
 /* French visitors never see a flash of English: words.js clears this, or a timer does */
 if(/^#fr/.test(location.hash)||!/^#en/.test(location.hash)&&(()=>{let s;try{s=localStorage.getItem('anandu-lang')}catch{}return s?s==='fr':/^fr/i.test(navigator.language)})()){document.documentElement.classList.add('wait');setTimeout(()=>document.documentElement.classList.remove('wait'),3000)}</script>
 </head><body>
